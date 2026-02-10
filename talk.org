@@ -1,0 +1,282 @@
+#+title: FujiNet State of the Union 2026 - VCF SoCal
+#+author: Thomas Cherryhomes
+#+email: thom.cherryhomes@gmail.com
+
+* FUJINET STATE OF THE UNION
+
+** FUJINET IS A MATURE PROJECT
+
+- FOUR PRODUCTION PLATFORMS
+  -- [[shell:imv fuji-atari.jpg][ATARI]]
+  -- [[shell:imv fuji-apple2.webp][APPLE ][]]
+  -- [[shell:imv fuji-adam.webp][COLECO ADAM]]
+  -- [[shell:imv fuji-rs232.jpg][RS232]]
+
+ - MORE THAN 5,000 USERS
+
+ - [[https://fujinet.online/purchase][MULTIPLE VENDORS]]
+
+** NEW PLATFORMS
+
+*** [[shell:imv FN-RS232-main-image.webp][RS232 Now in Production]]
+
+  - Drivers for MS-DOS
+  - Starting to port software
+    - News
+    - 5 Card Stud
+    - Battleship
+    - ISS Tracker
+
+*** [[shell:imv h89_board.jpg][Heathkit H89 hardware stable]]
+
+  - Norberto Collado designed hardware
+  - Joe Travis donated H89 and started work on CONFIG
+  - Firmware work ongoing
+  - Making improvements to Z88DK to support HDOS binaries
+  - Need to add +5V diode
+
+*** MSX
+
+  - First prototypes being breadboarded
+  - Using RP2350 and ESP32S3 (via USB)
+  - FujiNet-Lib working
+  - CONFIG mostly working
+  - Added DBC Device to send commands to RP2350
+  - [[shell:mpv fujinet-msx-loading-rom.mov >/dev/null 2>&1][Starting to load ROMs]]
+
+*** Intellivision
+
+   - [[shell:imv fuji-intv-1.jpg][PiRTO II cart used to host ESP32]]
+   - [[shell:imv cp1600_excerpt.png][Working out INTV's unique bus interface]]
+   - INTV on pause until MSX is going.
+
+** NEW SOFTWARE
+
+*** FujiNet Battleship
+
+- [[https://www.youtube.com/shorts/3BQc3zVl8qk][Four Player head-to-head]]
+
+- Available for ATARI, APPLE2, COCO, and MS-DOS
+
+- Last Man Standing Wins
+
+- Written by Eric Carr
+
+- Available in the Game Lobby
+
+*** FISH (Fujinet Interactive SHell)
+
+- ATARI
+
+- Give Search term
+
+- Searches Multiple TNFS servers
+
+- Select and Boot the Result
+
+- TNFS://fujinet.pl/fish/fish.xex
+
+- Could be ported to other platforms (COME HELP!)
+
+*** FujiSAN
+
+- Fork of Atari800 Emulator
+
+- Written by Paulo Garcia
+
+- Nice UI for MacOS, Windows; Linux
+
+- Embedded FujiNet Emulation!
+
+- https://github.com/pedgarcia/fujisan/
+
+*** ATARI NetStream
+
+- [[shell:imv netstream.png][UDPStream now NetStream]]
+
+- Streaming mode for ATARI SIO
+
+- Can run in server or ring mode
+
+- Ideal for Arcade Games
+
+- Price: Two POKEY sound channels
+
+- [[shell:mpv midimaze.mp4 >/dev/null 2>&1][MidiMaze now runs for hours]]
+
+*** Other ATARI bits
+
+- [[shell:mpv nload.mp4 >/dev/null 2>&1][NLOAD added to fnc-tools.atr]]
+  - Can BINARY LOAD from any Network Endpoint
+  - Works under ALL ATARI DOSes.
+  - same as LOAD under NOS.
+  - Available in GitHub: https://github.com/FujiNetWIFI/fujinet-tools
+
+*** CoCo Application Ports
+
+- @RichStephens ports more FujiNet apps
+  - [[shell:imv coco-ai-sam.jpg][AI SAM]]
+  - WikiPedia (show)
+  - Weather (show)
+  - NetCat
+
+- 42 column soft text mode added
+  for CoCo 2 users
+
+- Why the surge of CoCo work?
+  RichStephens Came in and did it.
+
+** EXISTING FIRMWARE IMPROVEMENTS
+
+- Coleco ADAM Bus Refactoring
+  - [[shell:imv AdamNet_Timing.png][@fozzTexx is improving AdamNet Timing]]
+
+- TRS-80 CoCo v2 Boards being built by RichStephens
+  - So we can write the Pico firmware code
+
+- RS232 moving to better protocol
+  - DTR no longer required for synchronization
+  - RI still used to signal network device traffic
+
+** THE BIG REFACTOR
+
+- Track 0: Remove Duplicated Code
+
+- Track 1: One implementation of Fuji Device
+
+- Track 2: Fujiversal
+  - For Systems that don't have an existing bus protocol to use
+
+- All tracks happening in parallel.
+
+- @Fozztexx leading the refactor.
+
+- No production releases for a while.
+
+** INTEGRATION TESTING
+
+- @Fozztexx writing LCLTEST to perform local integration
+ tests
+
+- Uses FujiNet JSON parser
+
+*** 1. Parses JSON for valid commands
+
+#+begin_src json
+   [
+    {"command": 255, "name": "RESET"},
+    {"command": 254, "name": "GET_SSID",
+     "reply": ["data:s8"]},
+    {"command": 253, "name": "SCAN_NETWORKS",
+     "reply": ["count:u8"]},
+    {"command": 252, "name": "GET_SCAN_RESULT",
+     "args": ["index:u8"],
+     "reply": ["data:s8"]},
+     // ...
+   ]
+#+end_src
+
+*** and tests for those commands
+
+#+begin_src json
+```
+[
+  {
+    "device": "n1",
+    "command": "chdir",
+    "data": "N:SMB://IRATA.ONLINE/PUBLIC"
+  },
+  {
+    "device": "n1",
+    "command": "open",
+    "mode": 6,
+    "translation": 128,
+    "data": "N1:*.*"
+  }
+]
+```
+#+end_src
+
+*** 2. [[shell:imv lcltest_do.png][Performs tests.]]
+
+- Performs each test according to JSON
+- Goal is for PASS or FAIL
+
+*** 3. [[shell:imv lcltest_results.png][Displays results.]]
+
+- Written in C, text only
+
+- For all Platforms
+  - ATARI
+  - [[shell:imv lcltest_apple2.jpg][APPLE2]]
+  - ADAM
+  - [[shell:imv lcltest_coco.jpg][COCO]]
+
+** COMPUTE! Column
+
+- Compute Started back up in 2025
+- [[shell:zathura fujinet-report-september.pdf][Am doing a monthly column]]
+- Emphasis on Cross-Platform
+- Both Users and Programmers
+- [[shell:imv atariwriter_article.jpg][Writing articles in ATARIWriter]]
+- 2026's articles cover Battleship!
+
+- More info at https://computesgazette.com/
+
+** PEOPLE
+
+- Chris Osborn (Fozztexx)
+  - Refactoring
+  - Unit and Regression Tests
+  - Disk ][ Read/Write
+  - MSX Bring-up
+  - ADAMNet Improvements
+  - RS232 Improvements
+
+- Rich Stephens
+  - Porting Applications to CoCo
+  - Regression Tests
+
+- Noah Burney (nwah)
+  - MSX bring-up
+
+- Shunichi Kitahara
+  - Apple ][ port of Battleship
+  - Apple ][ port of Weather
+
+- Paulo Garcia
+  - Firmware Fixes alongside FujiSan
+
+- Joe Travis and Norberto Collado
+  - Heathkit H89 Hardware bring-up and support
+
+- Shawn Jefferson
+  - Bringing the Atari Lynx bring-up forward
+  - Lynx port of 5 Card Stud
+
+- Eric Carr
+  - Constantly making more awesome games
+
+- Simon Young (NZSpy)
+  - BunnyHop (Formerly FujiLlama) game
+
+** HOW YOU CAN HELP
+
+- Read this: https://fujinet.online/help-wanted/
+
+- Know people who...
+  - Would use this?
+  - Can hack on Hardware?
+  - Want to hack on ESP32 firmware?
+  - Want this on their favorite platform?
+
+- Send them over! https://discord.gg/2Ce9guX
+
+- Wanna show this at a show? Talk in #retro-events!
+
+- Bring-ups still progressing:
+  - Commodore IEC (talk to @idolpx in Discord.)
+  - Atari ST (talk to @sjfroos in Discord.)
+  - Atari 2600 (need help porting the rest of FujiNet)
+  - Intellivision (need hardware that marries PiRTO and ESP32-S3)
+  - Atari Lynx (talk to @shawn Jefferson in Discord.)
