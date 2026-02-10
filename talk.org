@@ -39,7 +39,7 @@
 
   - First prototypes being breadboarded
   - Using RP2350 and ESP32S3 (via USB)
-  - FujiNet-Lib working
+  - Experimental FujiNet-Lib working
   - CONFIG mostly working
   - Added DBC Device to send commands to RP2350
   - [[shell:mpv fujinet-msx-loading-rom.mov >/dev/null 2>&1][Starting to load ROMs]]
@@ -124,15 +124,15 @@
   for CoCo 2 users
 
 - Why the surge of CoCo work?
-  RichStephens Came in and did it.
+  RichStephens came in and did it.
 
 ** EXISTING FIRMWARE IMPROVEMENTS
 
 - Coleco ADAM Bus Refactoring
-  - [[shell:imv AdamNet_Timing.png][@fozzTexx is improving AdamNet Timing]]
+  - [[shell:imv AdamNet_Timing.png][@FozzTexx is improving AdamNet Timing]]
 
-- TRS-80 CoCo v2 Boards being built by RichStephens
-  - So we can write the Pico firmware code
+- TRS-80 CoCo v2 boards being prototyped by RichStephens
+  - So we can port the Fujiversal MSX firmware code
 
 - RS232 moving to better protocol
   - DTR no longer required for synchronization
@@ -140,23 +140,19 @@
 
 ** THE BIG REFACTOR
 
-- Track 0: Remove Duplicated Code
+- Phase 1: One implementation of Fuji Device - done
 
-- Track 1: One implementation of Fuji Device
+- Phase 2: Fujiversal
+  - For Systems that don't have an existing external bus protocol to use
+  - For connecting FujiNet directly to the CPU bus via card slot, cartridge, or ROM socket
 
-- Track 2: Fujiversal
-  - For Systems that don't have an existing bus protocol to use
-
-- All tracks happening in parallel.
-
-- @Fozztexx leading the refactor.
+- @FozzTexx leading the refactor.
 
 - No production releases for a while.
 
 ** INTEGRATION TESTING
 
-- @Fozztexx writing LCLTEST to perform local integration
- tests
+- @FozzTexx and @RichStephens writing LCLTEST to perform firmware integration tests
 
 - Uses FujiNet JSON parser
 
@@ -211,6 +207,7 @@
   - [[shell:imv lcltest_apple2.jpg][APPLE2]]
   - ADAM
   - [[shell:imv lcltest_coco.jpg][COCO]]
+  - MS-DOS/RS232
 
 ** COMPUTE! Column
 
@@ -225,7 +222,7 @@
 
 ** PEOPLE
 
-- Chris Osborn (Fozztexx)
+- Chris Osborn (FozzTexx)
   - Refactoring
   - Unit and Regression Tests
   - Disk ][ Read/Write
